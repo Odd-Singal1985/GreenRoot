@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Shop Plants &amp; Pots | GreenRoot Nursery{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Healthy plants from our Pune nursery to your doorstep.</h1>
+        <p>Started in 2015 in Koregaon Park, GreenRoot grows hardy indoor plants, clay pots, and everyday garden tools.</p>
+        <a href="#product-grid" class="btn" id="hero-browse-btn">Browse Plants</a>
+    </div>
+    <div>
+        <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="GreenRoot Nursery plant shelf in Pune" class="hero-img">
+    </div>
+</section>
+
+<div class="filter-bar" id="category-filters">
+    <a href="{{ url_for('products', category='All', q=search_query) }}" class="filter-btn {% if selected_category == 'All' %}active{% endif %}" id="cat-all">All</a>
+    <a href="{{ url_for('products', category='Indoor Plants', q=search_query) }}" class="filter-btn {% if selected_category == 'Indoor Plants' %}active{% endif %}" id="cat-indoor">Indoor Plants</a>
+    <a href="{{ url_for('products', category='Pots', q=search_query) }}" class="filter-btn {% if selected_category == 'Pots' %}active{% endif %}" id="cat-pots">Pots</a>
+    <a href="{{ url_for('products', category='Tools', q=search_query) }}" class="filter-btn {% if selected_category == 'Tools' %}active{% endif %}" id="cat-tools">Tools</a>
+</div>
+
+{% if products %}
+<section class="product-grid" id="product-grid">
+    {% for p in products %}
+    <article class="product-card" data-product-name="{{ p.name }}" id="product-card-{{ p.id }}">
+        <a href="{{ url_for('product_detail', product_id=p.id) }}">
+            <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.name }}">
+        </a>
+        <h2 class="product-title">
+            <a href="{{ url_for('product_detail', product_id=p.id) }}" id="product-link-{{ p.id }}">{{ p.name }}</a>
+        </h2>
+        <div class="botanical">{{ p.botanical_name }}</div>
+        <div class="meta-line">{{ p.pot_size }} &middot; Rating {{ p.rating }}</div>
+        <div class="price-row">
+            <span class="price" id="price-{{ p.id }}">{{ p.price|inr }}</span>
+            {% if p.mrp > p.price %}
+            <span class="mrp">{{ p.mrp|inr }}</span>
+            {% endif %}
+        </div>
+        <div class="stock-note">
+            {% if p.stock == 0 %}
+                Out of stock
+            {% elif p.stock <= 5 %}
+                Only {{ p.stock }} left
+            {% endif %}
+        </div>
+        <button type="button"
+                class="btn add-to-cart-btn"
+                id="add-to-cart-{{ p.id }}"
+                data-product-id="{{ p.id }}"
+                {% if p.stock == 0 %}disabled{% endif %}>
+            {% if p.stock == 0 %}Out of Stock{% else %}Add to Cart{% endif %}
+        </button>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<div class="box" id="no-products" style="margin-bottom: 32px; text-align: center;">
+    <p>No products matched your search. Try another word or <a href="{{ url_for('products') }}" id="reset-filters">view all items</a>.</p>
+</div>
+{% endif %}
+
+<section class="about-band" id="about-us">
+    <h2>About Us</h2>
+    <p>GreenRoot Nursery is a family-run nursery in Pune, started in 2015. We pot our plants in fresh coco-peat and red soil mix, water them by hand, and pack them in sturdy cardboard boxes so they reach you in good shape.</p>
+</section>
+{% endblock %}

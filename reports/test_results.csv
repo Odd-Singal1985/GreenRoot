@@ -1,0 +1,9 @@
+Test ID,Description,Input,Expected,Actual,Status,Timestamp
+TC01_valid,User registration validation,"rohan+1797039911359@example.com, mobile=9876543210",Browse Plants,Browse Plants,PASS,2026-12-12 07:15:15
+TC02_valid,User login,email=anita@greenroot.in,Browse Plants,Browse Plants,PASS,2026-12-12 07:15:22
+TC08_logout,Logout redirects to login page,Click Logout,/login,http://127.0.0.1:5055/login,PASS,2026-12-12 07:15:32
+TC03_search_existing,Search products,Snake Plant,Snake Plant,Matched,PASS,2026-12-12 07:15:41
+TC04_category_pots,Filter products by category,Pots,Ceramic Planter,"Ceramic Planter, Terracotta Pot",PASS,2026-12-12 07:15:50
+TC05_add_to_cart,Add product to cart,First product,1,1,PASS,2026-12-12 07:16:16
+TC06_update_remove,Update quantity and remove item,inc then remove,Your cart is empty,Rs. 309 -> Rs. 558 -> Empty,PASS,2026-12-12 07:16:27
+TC07_checkout,Checkout with valid details,"Anita Kulkarni, 411001",Cash on Delivery,GR-20261212-0001 (Cash on Delivery),PASS,2026-12-12 07:16:37

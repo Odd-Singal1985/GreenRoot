@@ -1,0 +1,6 @@
+case_id,action,query,category,product_name,full_name,address,pincode,expected_text
+TC03_search_existing,search,Snake Plant,,,,,,"Snake Plant"
+TC04_category_pots,category,,Pots,,,,,"Ceramic Planter"
+TC05_add_to_cart,add,,,,,,,"1"
+TC06_update_remove,update_remove,,,,,,,"Your cart is empty"
+TC07_checkout,checkout,,,,"Anita Kulkarni","12 MG Road, Pune","411001","Cash on Delivery"

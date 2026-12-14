@@ -1,0 +1,2 @@
+case_id,email,password,expected_outcome,expected_text
+TC02_valid,anita@greenroot.in,plant123,success,Browse Plants

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | GreenRoot Nursery{% endblock %}
+
+{% block content %}
+<p style="margin-top: 20px;"><a href="{{ url_for('products') }}" id="back-to-products">&larr; Back to all products</a></p>
+
+<div class="detail-grid">
+    <div>
+        <img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}">
+    </div>
+    <div class="box">
+        <p style="font-size: 13px; color: #5E625B; margin-bottom: 4px;">SKU: {{ product.sku }} &middot; {{ product.category }}</p>
+        <h1 style="margin-bottom: 4px;">{{ product.name }}</h1>
+        {% if product.botanical_name %}
+        <p class="botanical" style="font-size: 15px;">{{ product.botanical_name }}</p>
+        {% endif %}
+
+        <div class="price-row" style="margin: 12px 0;">
+            <span class="price" style="font-size: 22px;">{{ product.price|inr }}</span>
+            {% if product.mrp > product.price %}
+            <span class="mrp" style="font-size: 16px;">{{ product.mrp|inr }}</span>
+            {% endif %}
+        </div>
+
+        <p>{{ product.description }}</p>
+        <p><strong>Size / Dimensions:</strong> {{ product.pot_size }}</p>
+        <p><strong>Customer Rating:</strong> {{ product.rating }} / 5</p>
+
+        {% if product.care_tip %}
+        <div style="background: #FAF7F2; border: 1px solid #DDD7CC; border-radius: 4px; padding: 12px; margin: 14px 0;">
+            <strong>Care Tip:</strong> {{ product.care_tip }}
+        </div>
+        {% endif %}
+
+        <div class="stock-note">
+            {% if product.stock == 0 %}
+                Out of stock
+            {% elif product.stock <= 5 %}
+                Only {{ product.stock }} left
+            {% else %}
+                In stock ({{ product.stock }} available)
+            {% endif %}
+        </div>
+
+        <button type="button"
+                class="btn add-to-cart-btn"
+                id="detail-add-to-cart"
+                data-product-id="{{ product.id }}"
+                {% if product.stock == 0 %}disabled{% endif %}>
+            {% if product.stock == 0 %}Out of Stock{% else %}Add to Cart{% endif %}
+        </button>
+    </div>
+</div>
+{% endblock %}

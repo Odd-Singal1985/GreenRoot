@@ -1,0 +1,2 @@
+case_id,name,email,mobile,password,expected_outcome,expected_text
+TC01_valid,Rohan Deshmukh,rohan+{ts}@example.com,9876543210,green123,success,Browse Plants

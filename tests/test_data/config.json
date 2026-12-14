@@ -1,0 +1,9 @@
+{
+    "base_url": "http://127.0.0.1:5055",
+    "headless": false,
+    "wait_timeout": 10,
+    "valid_user": {
+        "email": "anita@greenroot.in",
+        "password": "plant123"
+    }
+}

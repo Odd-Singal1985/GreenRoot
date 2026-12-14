@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Checkout | GreenRoot Nursery{% endblock %}
+
+{% block content %}
+<h1 style="margin-top: 24px;">Checkout</h1>
+
+<div class="cart-layout">
+    <div class="box">
+        <h2>Delivery Details</h2>
+        <form method="post" action="{{ url_for('checkout') }}" id="checkout-form" novalidate>
+            <div class="form-group">
+                <label for="full_name">Recipient Name</label>
+                <input type="text" id="full_name" name="full_name" value="{{ form_data.full_name }}" required>
+                {% if errors.full_name %}
+                <div class="field-error" id="error-full-name">{{ errors.full_name }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" name="address" rows="3" required>{{ form_data.address }}</textarea>
+                {% if errors.address %}
+                <div class="field-error" id="error-address">{{ errors.address }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="pincode">6-Digit Pincode</label>
+                <input type="text" id="pincode" name="pincode" value="{{ form_data.pincode }}" required>
+                {% if errors.pincode %}
+                <div class="field-error" id="error-pincode">{{ errors.pincode }}</div>
+                {% endif %}
+            </div>
+
+            <p style="font-size: 14px; color: #5E625B;">Payment Method: <strong>Cash on Delivery</strong></p>
+
+            <button type="submit" class="btn" id="place-order-btn">Place Order</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Order Summary</h2>
+        {% for item in items %}
+        <div class="summary-line">
+            <span>{{ item.name }} x {{ item.quantity }}</span>
+            <span>{{ (item.price * item.quantity)|inr }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-line" style="margin-top: 10px;">
+            <span>Subtotal</span>
+            <span>{{ subtotal|inr }}</span>
+        </div>
+        <div class="summary-line">
+            <span>Delivery</span>
+            <span>{% if delivery == 0 %}Free{% else %}{{ delivery|inr }}{% endif %}</span>
+        </div>
+        <div class="summary-line summary-total">
+            <span>Total</span>
+            <span id="checkout-total">{{ total|inr }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed | GreenRoot Nursery{% endblock %}
+
+{% block content %}
+<div class="box" style="margin: 28px 0 40px;">
+    <h1 id="order-success-msg">Thank you! Your order is confirmed.</h1>
+    <p>Order ID: <strong id="order-id">{{ order.order_number }}</strong></p>
+    <p>Order Date: <span id="order-date">{{ order.created_at }}</span></p>
+    <p>Expected Delivery: <strong id="expected-delivery">{{ order.expected_delivery }}</strong></p>
+    <p>Payment Method: <strong id="payment-method">{{ order.payment_method }}</strong></p>
+
+    <hr style="border: none; border-top: 1px solid #DDD7CC; margin: 16px 0;">
+
+    <h3>Items Ordered</h3>
+    {% for item in items %}
+    <div class="summary-line">
+        <span>{{ item.product_name }} x {{ item.quantity }}</span>
+        <span>{{ (item.price * item.quantity)|inr }}</span>
+    </div>
+    {% endfor %}
+
+    <div class="summary-line" style="margin-top: 10px;">
+        <span>Delivery Charge</span>
+        <span>{% if order.delivery_charge == 0 %}Free{% else %}{{ order.delivery_charge|inr }}{% endif %}</span>
+    </div>
+    <div class="summary-line summary-total">
+        <span>Total Paid on Delivery</span>
+        <span id="order-total">{{ order.total|inr }}</span>
+    </div>
+
+    <a href="{{ url_for('products') }}" class="btn" id="continue-shopping-btn" style="margin-top: 16px;">Continue Shopping</a>
+</div>
+{% endblock %}
